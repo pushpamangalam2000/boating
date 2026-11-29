@@ -12,6 +12,7 @@ The repo holds **several design versions** side by side. The root page is a choo
 |------|-----|
 | Version chooser (share this) | https://pushpamangalam2000.github.io/boating/ |
 | Version 01: Luxury Resort | https://pushpamangalam2000.github.io/boating/boat_lux/ |
+| Version 02: Luxury Light | https://pushpamangalam2000.github.io/boating/boat_lux_light/ |
 
 ---
 
@@ -37,20 +38,24 @@ boating/
 │   │   ├── luxury-daybed-lake-view.jpg
 │   │   ├── luxury-bedroom.jpg
 │   │   └── luxury-bathroom-jacuzzi.jpg
-│   └── luxury-jacuzzi/   # single-bedroom luxury houseboat with jacuzzi
-│       ├── luxury-jacuzzi-exterior-poster.jpg
-│       ├── luxury-jacuzzi-sunset-lounge-guests.jpg
-│       ├── luxury-jacuzzi-living-dining.jpg
-│       ├── luxury-jacuzzi-lounge-wicker-chairs.jpg
-│       ├── luxury-jacuzzi-front-lounge-helm.jpg
-│       ├── luxury-jacuzzi-dining-family.jpg
-│       ├── luxury-jacuzzi-bedroom.jpg
-│       ├── luxury-jacuzzi-bedroom-wide.jpg
-│       └── luxury-jacuzzi-jacuzzi-bathtub.jpg
+│   ├── luxury-jacuzzi/   # luxury houseboat with jacuzzi
+│   │   ├── luxury-jacuzzi-exterior-poster.jpg
+│   │   ├── luxury-jacuzzi-sunset-lounge-guests.jpg
+│   │   ├── luxury-jacuzzi-living-dining.jpg
+│   │   ├── luxury-jacuzzi-lounge-wicker-chairs.jpg
+│   │   ├── luxury-jacuzzi-front-lounge-helm.jpg
+│   │   ├── luxury-jacuzzi-dining-family.jpg
+│   │   ├── luxury-jacuzzi-bedroom.jpg
+│   │   ├── luxury-jacuzzi-bedroom-wide.jpg
+│   │   └── luxury-jacuzzi-jacuzzi-bathtub.jpg
+│   └── backwaters/       # scenery (not boats)
+│       └── backwaters-palms-canal.jpg   # CC BY 4.0, see Photo credits
 ├── boat_lux/             # Version 01: Luxury Resort
 │   ├── index.html        # Page layout, SEO tags, SVG icon sprite
 │   ├── styles.css        # All styling; brand colours and fonts are in :root
 │   └── script.js         # Config, content data and all page behaviour
+├── boat_lux_light/       # Version 02: Luxury Light (copy of boat_lux with a light hero;
+│                         #   the overrides are at the end of its styles.css)
 ├── design.md             # Original design brief
 ├── README.md             # This file
 └── .nojekyll             # Tells GitHub Pages to serve files as they are
@@ -250,3 +255,10 @@ The look is meant to feel like a luxury resort: an elegant serif for headings wi
 ## Browser support
 
 Works in current versions of Chrome, Edge, Firefox and Safari, including mobile. The popups use the native `<dialog>` element.
+
+---
+
+## Photo credits
+
+- `assets/backwaters/backwaters-palms-canal.jpg`: "Kerala backwaters, Palm trees, India" by Vyacheslav Argenberg, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Palm_trees,_India.jpg), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credited in the Version 02 footer. Keep that credit while the photo is used, or replace it with your own backwaters photo.
+- All other photos in `assets/` belong to the business.
