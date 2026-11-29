@@ -216,164 +216,59 @@
         </aside>
 
         <form class="enquiry-form reveal" id="enquiryForm" novalidate>
-          <!-- Enquiry type -->
+          <!-- Kept deliberately short: type, category/activity, date, adults, optional name.
+               Everything else can be discussed on WhatsApp. -->
           <fieldset class="field field--full">
-            <legend>What would you like to enquire about? <span class="req">*</span></legend>
+            <legend>I am interested in</legend>
             <div class="segmented">
               <label><input type="radio" name="type" value="houseboat" checked /><span>🏠 Houseboat stay</span></label>
               <label><input type="radio" name="type" value="activity" /><span>🚣 Boating activity</span></label>
-              <label><input type="radio" name="type" value="custom" /><span>✨ Custom package</span></label>
             </div>
           </fieldset>
 
-          <!-- ---- Houseboat fields ---- -->
-          <fieldset class="form-group" data-group="houseboat">
-            <legend class="form-group__title">Houseboat details</legend>
-            <div class="form-grid">
-              <div class="field">
-                <label for="fCategory">Category</label>
-                <select id="fCategory" name="category"></select>
-              </div>
-              <div class="field">
-                <label for="fBoat">Houseboat</label>
-                <select id="fBoat" name="boat"></select>
-              </div>
-              <div class="field">
-                <label for="fCruise">Cruise type <span class="req">*</span></label>
-                <select id="fCruise" name="cruise" required>
-                  <option value="Overnight">Overnight</option>
-                  <option value="Day">Day cruise (11 AM – 5 PM)</option>
-                  <option value="Multi-day">Multi-day</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fBedrooms">Bedrooms</label>
-                <select id="fBedrooms" name="bedrooms">
-                  <option value="1">1 bedroom</option><option value="2" selected>2 bedrooms</option>
-                  <option value="3">3 bedrooms</option><option value="4">4 bedrooms</option>
-                  <option value="5">5 bedrooms</option><option value="6">6 bedrooms</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fCheckin">Check-in date <span class="req">*</span></label>
-                <input type="date" id="fCheckin" name="checkin" required />
-                <small class="error" aria-live="polite"></small>
-              </div>
-              <div class="field" id="nightsField">
-                <label for="fNights">Nights</label>
-                <input type="number" id="fNights" name="nights" min="1" max="14" value="1" />
+          <div class="form-grid">
+            <!-- Houseboat only -->
+            <div class="field" data-group="houseboat">
+              <label for="fCategory">Houseboat category</label>
+              <select id="fCategory" name="category"></select>
+            </div>
+            <div class="field" data-group="houseboat">
+              <span class="label" id="cruiseLabel">Cruise</span>
+              <div class="segmented segmented--sm" role="radiogroup" aria-labelledby="cruiseLabel">
+                <label><input type="radio" name="cruise" value="Overnight" checked /><span>Overnight</span></label>
+                <label><input type="radio" name="cruise" value="Day cruise" /><span>Day cruise</span></label>
               </div>
             </div>
-          </fieldset>
 
-          <!-- ---- Activity fields ---- -->
-          <fieldset class="form-group" data-group="activity" hidden>
-            <legend class="form-group__title">Boating activities</legend>
+            <!-- Activity only -->
+            <div class="field field--full" data-group="activity" hidden>
+              <label for="fActivity">Activity <span class="req">*</span></label>
+              <select id="fActivity" name="activity"></select>
+              <small class="error" aria-live="polite"></small>
+            </div>
+
+            <!-- Always -->
+            <div class="field">
+              <label for="fDate">Date <span class="req">*</span></label>
+              <input type="date" id="fDate" name="date" required />
+              <small class="error" aria-live="polite"></small>
+            </div>
+            <div class="field">
+              <label for="fAdults">Adults <span class="req">*</span></label>
+              <input type="number" id="fAdults" name="adults" min="1" max="40" value="2" inputmode="numeric" required />
+              <small class="error" aria-live="polite"></small>
+            </div>
             <div class="field field--full">
-              <span class="label">Choose one or more <span class="req">*</span></span>
-              <div class="checks" id="activityChecks"></div>
-              <small class="error" id="activityError" aria-live="polite"></small>
+              <label for="fName">Your name <span class="opt">(optional)</span></label>
+              <input type="text" id="fName" name="name" autocomplete="name" />
             </div>
-            <div class="form-grid">
-              <div class="field">
-                <label for="fActDate">Preferred date <span class="req">*</span></label>
-                <input type="date" id="fActDate" name="actDate" required />
-                <small class="error" aria-live="polite"></small>
-              </div>
-              <div class="field">
-                <label for="fSlot">Time slot</label>
-                <select id="fSlot" name="slot">
-                  <option>Early morning (6 – 9 AM)</option>
-                  <option>Morning (9 AM – 12 PM)</option>
-                  <option>Afternoon (12 – 4 PM)</option>
-                  <option>Sunset (4 – 6:30 PM)</option>
-                  <option>Flexible</option>
-                </select>
-              </div>
-            </div>
-          </fieldset>
+          </div>
 
-          <!-- ---- Custom package fields ---- -->
-          <fieldset class="form-group" data-group="custom" hidden>
-            <legend class="form-group__title">Your custom package</legend>
-            <div class="form-grid">
-              <div class="field">
-                <label for="fCustomDate">Travel start date</label>
-                <input type="date" id="fCustomDate" name="customDate" />
-              </div>
-              <div class="field">
-                <label for="fCustomDays">Number of days</label>
-                <input type="number" id="fCustomDays" name="customDays" min="1" max="30" value="2" />
-              </div>
-            </div>
-            <p class="hint">Tell us about your trip in the notes below, e.g. houseboat plus Munnar, airport transfers or a group event.</p>
-          </fieldset>
-
-          <!-- ---- Always shown ---- -->
-          <fieldset class="form-group">
-            <legend class="form-group__title">Your details</legend>
-            <div class="form-grid">
-              <div class="field">
-                <label for="fName">Full name <span class="req">*</span></label>
-                <input type="text" id="fName" name="name" autocomplete="name" required />
-                <small class="error" aria-live="polite"></small>
-              </div>
-              <div class="field">
-                <label for="fPhone">Phone / WhatsApp <span class="req">*</span></label>
-                <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" required />
-                <small class="error" aria-live="polite"></small>
-              </div>
-              <div class="field">
-                <label for="fAdults">Adults <span class="req">*</span></label>
-                <input type="number" id="fAdults" name="adults" min="1" max="40" value="2" required />
-                <small class="error" aria-live="polite"></small>
-              </div>
-              <div class="field">
-                <label for="fChildren">Children (under 12)</label>
-                <input type="number" id="fChildren" name="children" min="0" max="20" value="0" />
-              </div>
-              <div class="field">
-                <span class="label" id="pickupLabel">Pickup needed?</span>
-                <div class="segmented segmented--sm" role="radiogroup" aria-labelledby="pickupLabel">
-                  <label><input type="radio" name="pickup" value="No" checked /><span>No</span></label>
-                  <label><input type="radio" name="pickup" value="Yes" /><span>Yes</span></label>
-                </div>
-              </div>
-              <div class="field" id="pickupFromField" hidden>
-                <label for="fPickupFrom">Pickup from</label>
-                <input type="text" id="fPickupFrom" name="pickupFrom" placeholder="e.g. Kochi airport, Alleppey railway station" />
-              </div>
-              <div class="field">
-                <label for="fMeals">Meal preference</label>
-                <select id="fMeals" name="meals">
-                  <option>Kerala special</option>
-                  <option>Veg</option>
-                  <option>Non-veg</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fOccasion">Special occasion</label>
-                <select id="fOccasion" name="occasion">
-                  <option value="">None</option>
-                  <option>Honeymoon</option>
-                  <option>Birthday</option>
-                  <option>Anniversary</option>
-                  <option>Corporate</option>
-                </select>
-              </div>
-              <div class="field field--full">
-                <label for="fNotes">Extra notes <span class="req" id="notesReq" hidden>*</span></label>
-                <textarea id="fNotes" name="notes" rows="3" placeholder="Anything we should know: dietary needs, celebration setup, elderly guests…"></textarea>
-                <small class="error" aria-live="polite"></small>
-              </div>
-            </div>
-          </fieldset>
-
-          <button type="submit" class="btn btn--wa btn--lg btn--block">
+          <button type="submit" class="btn btn--wa btn--lg btn--block enquiry-form__submit">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Send Enquiry on WhatsApp
           </button>
-          <p class="form-foot">Opens WhatsApp with your message ready to send. We never share your details.</p>
+          <p class="form-foot">Takes 10 seconds. WhatsApp opens with your message ready to send.</p>
         </form>
       </div>
     </section>
@@ -474,7 +369,7 @@
     </div>
     <div class="container footer__bottom">
       <p>© <span id="year"></span> <span data-config="businessName">Alappuzha Backwater Escapes</span>. All rights reserved.</p>
-      <p>Kerala Tourism approved operator · Hero photo: <a href="https://www.pexels.com/photo/serene-kerala-backwaters-landscape-photography-29988973/" target="_blank" rel="noopener">Stijn Dijkstra / Pexels</a></p>
+      <p>Kerala Tourism approved operator · Hero photo: <a href="https://www.pexels.com/photo/serene-kerala-backwaters-landscape-photography-29988973/" target="_blank" rel="noopener">Stijn Dijkstra / Pexels</a> · Shikara photo: <a href="https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Boat,_India.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
     </div>
   </footer>
 

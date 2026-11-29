@@ -48,8 +48,17 @@ boating/
 │   │   ├── luxury-jacuzzi-bedroom.jpg
 │   │   ├── luxury-jacuzzi-bedroom-wide.jpg
 │   │   └── luxury-jacuzzi-jacuzzi-bathtub.jpg
-│   └── backwaters/       # scenery (not boats)
-│       └── backwaters-calm-canal.jpg    # Pexels licence, see Photo credits
+│   ├── backwaters/       # scenery (not boats)
+│   │   ├── backwaters-calm-canal.jpg        # Version 02 banner (Pexels)
+│   │   ├── backwaters-palms-lake.jpg        # gallery (Pexels)
+│   │   └── backwaters-calm-lake-canoe.jpg   # gallery (Pexels)
+│   └── experiences/      # one photo per boating experience
+│       ├── shikara-canal.jpg                # CC BY 4.0, see Photo credits
+│       ├── kayaking-lake.jpg                # Pexels
+│       ├── canoe-calm-lake.jpg              # Pexels
+│       ├── speedboat-alappuzha.jpg          # Pexels
+│       ├── motorboat-backwaters.jpg         # Pexels
+│       └── fishing-boat.jpg                 # Pexels
 ├── boat_lux/             # Version 01: Luxury Resort
 │   ├── index.html        # Page layout, SEO tags, SVG icon sprite
 │   ├── styles.css        # All styling; brand colours and fonts are in :root
@@ -90,8 +99,8 @@ The sections below describe the **boat_lux** version.
 | 3 | Why Alleppey | Intro story and 4 highlight cards |
 | 4 | Houseboats | Category filters, cards with photo carousels, "View Details" popup and an Enquire button |
 | 5 | Boating experiences | 9 image-led activity cards with duration and an Enquire link |
-| 6 | Gallery | Photo grid that opens photos large, with arrow-key and swipe navigation |
-| 7 | Enquiry form | Fields change with the enquiry type and the message is sent through WhatsApp |
+| 6 | Gallery | 8 real photos (our boats and Alappuzha backwaters) in a grid that opens photos large, with arrow-key and swipe navigation |
+| 7 | Enquiry form | Short form: houseboat category or activity, date, adults, optional name. Sent through WhatsApp |
 | 8 | Testimonials | Rotating reviews with star ratings |
 | 9 | FAQ | Questions that open and close: season, timings, inclusions, cancellation, children and pets |
 | 10 | Footer | Contact details, Google Map of the jetty, social links |
@@ -180,35 +189,29 @@ Static text such as the hero, the intro story and the FAQ is edited directly in 
 
 ## Enquiry form
 
-The form changes based on the **enquiry type**:
+The form is kept deliberately short so enquiring takes seconds. Everything else is discussed on WhatsApp.
 
-| Type | Extra fields |
-|------|--------------|
-| Houseboat stay | Category → boat (list narrowed by category), cruise type (Day / Overnight / Multi-day), bedrooms, check-in date, nights |
-| Boating activity | One or more activities (checkboxes), preferred date, time slot |
-| Custom package | Start date, number of days (notes become required) |
+| Type | Fields |
+|------|--------|
+| Houseboat stay | Category (Luxury / Premium / Deluxe / Budget / Any) and cruise (Overnight / Day cruise). No specific boat is chosen. |
+| Boating activity | Activity (one dropdown) |
+| Both | **Date\*** and **Adults\***, plus an optional name |
 
-**Always shown:** name, phone, adults, children, pickup (Yes/No, with a "pickup from" field), meal preference, special occasion and notes.
-
-When the form is submitted, required fields are checked, then a formatted message like this opens in WhatsApp:
+The guest's phone number isn't asked for, because WhatsApp already shows it. The message that opens in WhatsApp looks like this:
 
 ```
 🛶 *New Enquiry – Alappuzha Backwater Escapes*
 
-👤 Name: Anita Nair
-📞 Phone: +91 98765 43210
-🏠 Houseboat: Signature Luxury Houseboat (Luxury, 3BR)
-🌙 Cruise: Overnight · 2 nights
-🛏️ Bedrooms: 3
-📅 Check-in: 12 Dec 2026
-👨‍👩‍👧 Guests: 4 adults, 2 children
-🚗 Pickup: Yes – from Kochi airport
-🍛 Meals: Kerala special
-🎉 Occasion: Anniversary
-📝 Notes: ...
+👤 Name: Anu
+🏠 Houseboat: Luxury category
+🌙 Cruise: Overnight
+📅 Date: 20 Dec 2026
+👥 Adults: 4
+
+Please share availability and details. Thank you!
 ```
 
-Every **Enquire** button on the site scrolls to this form and fills in the boat or activity it came from.
+Every **Enquire** button scrolls to this form. A boat's button pre-selects its **category**, and an activity's button pre-selects that activity.
 
 ---
 
@@ -246,7 +249,7 @@ The look is meant to feel like a luxury resort: an elegant serif for headings wi
 - [ ] Update the phone, email, location, map search and social links in `CONFIG`.
 - [ ] Rename `CATEGORIES` to match your fleet.
 - [ ] Replace the boats, descriptions and "Ideal for" lines in `BOATS` with your real fleet.
-- [ ] Replace the remaining placeholder images. The hero, intro, the Signature Luxury Houseboat card and 5 gallery photos already use `assets/luxury/`; every other `ph("...")` call still loads a random stock photo. Add photos as `assets/<category>/<category>-<description>.jpg` and reference them as `"../assets/..."`.
+- [ ] Add more boats to `BOATS` as you share their photos (only the two real Luxury boats are listed now). Put photos in `assets/<boat-type>/` and never use boat names.
 - [ ] Review the placeholder text in `boat_lux/index.html`: the hero tagline, the FAQ answers and the inclusions.
 - [ ] Replace the sample `TESTIMONIALS` with real guest reviews.
 - [ ] If you move to a custom domain, update `<link rel="canonical">` and the `og:image` URLs.
@@ -261,5 +264,16 @@ Works in current versions of Chrome, Edge, Firefox and Safari, including mobile.
 
 ## Photo credits
 
-- `assets/backwaters/backwaters-calm-canal.jpg`: "Serene Kerala Backwaters Landscape" by Stijn Dijkstra on [Pexels](https://www.pexels.com/photo/serene-kerala-backwaters-landscape-photography-29988973/). The [Pexels licence](https://www.pexels.com/license/) allows free commercial use with no attribution required; a courtesy credit is in the Version 02 footer.
-- All other photos in `assets/` belong to the business.
+- **Pexels** ([licence](https://www.pexels.com/license/): free commercial use, no attribution required):
+  - `backwaters/backwaters-calm-canal.jpg`: [Stijn Dijkstra](https://www.pexels.com/photo/29988973/)
+  - `backwaters/backwaters-palms-lake.jpg`: [Pexels 15475604](https://www.pexels.com/photo/15475604/)
+  - `backwaters/backwaters-calm-lake-canoe.jpg`: [Pexels 20214389](https://www.pexels.com/photo/20214389/)
+  - `experiences/kayaking-lake.jpg`: [Pexels 37908952](https://www.pexels.com/photo/37908952/)
+  - `experiences/canoe-calm-lake.jpg`: [Pexels 20830783](https://www.pexels.com/photo/20830783/)
+  - `experiences/speedboat-alappuzha.jpg`: [Pexels 36025365](https://www.pexels.com/photo/36025365/)
+  - `experiences/motorboat-backwaters.jpg`: [Pexels 15612478](https://www.pexels.com/photo/15612478/)
+  - `experiences/fishing-boat.jpg`: [Pexels 11500437](https://www.pexels.com/photo/11500437/)
+- **Wikimedia Commons, CC BY 4.0 (credit required, shown in the footer of both versions):**
+  - `experiences/shikara-canal.jpg`: "Kerala backwaters, Boat, India" by Vyacheslav Argenberg ([source](https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Boat,_India.jpg))
+- All photos in `assets/luxury/` and `assets/luxury-jacuzzi/` belong to the business.
+- No random placeholder images are used anywhere. Alappuzha is flat backwater country, so don't use photos with hills or mountains.
