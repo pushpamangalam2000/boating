@@ -20,7 +20,7 @@ const CONFIG = {
   location: "Finishing Point, Punnamada, Alappuzha, Kerala 688013",
   mapQuery: "Alappuzha Boat Jetty, Kerala", // what the footer map searches for
   generalMessage: "Hi, I'd like to know more about your houseboats.",
-  heroImage: "../assets/boat1/boat1-exterior-dusk.jpg",
+  heroImage: "../assets/luxury/luxury-exterior-dusk.jpg",
   social: {
     instagram: "https://instagram.com/",
     facebook: "https://facebook.com/",
@@ -70,15 +70,15 @@ const DEFAULT_EXCLUDED = [
 /* ---------- 3. BOATS: add, remove or edit boats here ---------- */
 const BOATS = [
   {
-    id: "royal-lagoon",
-    name: "Royal Lagoon",
+    id: "luxury-signature",
+    name: "Signature Luxury Houseboat",
     category: "Luxury",
     bedrooms: 3,
     guests: 6,
     idealFor: "Honeymoons & anniversaries",
-    description: "Our flagship three-bedroom houseboat with a glass-walled lounge, rooftop sunset deck and a private jacuzzi under the stars.",
+    description: "Our flagship luxury houseboat: three bedrooms with a glass-walled lounge, rooftop sunset deck and a private jacuzzi under the stars.",
     features: ["ac", "bath", "deck", "lounge", "wifi", "tv", "chef", "meals", "jacuzzi", "sunset"],
-    images: ["../assets/boat1/boat1-exterior-dusk.jpg", "../assets/boat1/boat1-living-lounge.jpg", "../assets/boat1/boat1-bedroom.jpg", "../assets/boat1/boat1-daybed-lake-view.jpg", "../assets/boat1/boat1-dining-nook.jpg", "../assets/boat1/boat1-bathroom-jacuzzi.jpg"],
+    images: ["../assets/luxury/luxury-exterior-dusk.jpg", "../assets/luxury/luxury-living-lounge.jpg", "../assets/luxury/luxury-bedroom.jpg", "../assets/luxury/luxury-daybed-lake-view.jpg", "../assets/luxury/luxury-dining-nook.jpg", "../assets/luxury/luxury-bathroom-jacuzzi.jpg"],
     included: [...DEFAULT_INCLUDED, "Jacuzzi use", "24-hour AC"],
   },
   {
@@ -200,17 +200,17 @@ const ACTIVITIES = [
 
 /* ---------- 5. GALLERY (vary the height for the masonry look) ---------- */
 const GALLERY = [
-  { src: "../assets/boat1/boat1-exterior-dusk.jpg", alt: "Houseboat glowing at dusk on Vembanad Lake" },
+  { src: "../assets/luxury/luxury-exterior-dusk.jpg", alt: "Houseboat glowing at dusk on Vembanad Lake" },
   { src: ph("gal-2", 800, 560),  alt: "Paddy fields along the canal" },
-  { src: "../assets/boat1/boat1-guests-lounge.jpg", alt: "Guests relaxing in the lounge" },
+  { src: "../assets/luxury/luxury-guests-lounge.jpg", alt: "Guests relaxing in the lounge" },
   { src: ph("gal-4", 800, 1100), alt: "Coconut palms reflected in still water" },
-  { src: "../assets/boat1/boat1-living-lounge.jpg", alt: "Living lounge with panoramic windows" },
+  { src: "../assets/luxury/luxury-living-lounge.jpg", alt: "Living lounge with panoramic windows" },
   { src: ph("gal-6", 800, 900),  alt: "Shikara boat in a narrow canal" },
   { src: ph("gal-7", 800, 560),  alt: "Chinese fishing nets at dawn" },
-  { src: "../assets/boat1/boat1-bedroom.jpg", alt: "Luxury houseboat bedroom" },
+  { src: "../assets/luxury/luxury-bedroom.jpg", alt: "Luxury houseboat bedroom" },
   { src: ph("gal-9", 800, 700),  alt: "Kayaking through a village canal" },
   { src: ph("gal-10", 800, 900), alt: "Village life on the riverbank" },
-  { src: "../assets/boat1/boat1-dining-nook.jpg", alt: "Dining nook overlooking the lake" },
+  { src: "../assets/luxury/luxury-dining-nook.jpg", alt: "Dining nook overlooking the lake" },
   { src: ph("gal-12", 800, 1000),alt: "Misty morning on Vembanad Lake" },
 ];
 

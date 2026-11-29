@@ -29,14 +29,14 @@ The repo holds **several design versions** side by side. The root page is a choo
 boating/
 ├── index.html            # Version chooser (landing page for the client)
 ├── assets/               # Shared photos, used by every version
-│   └── boat1/
-│       ├── boat1-exterior-dusk.jpg
-│       ├── boat1-living-lounge.jpg
-│       ├── boat1-guests-lounge.jpg
-│       ├── boat1-dining-nook.jpg
-│       ├── boat1-daybed-lake-view.jpg
-│       ├── boat1-bedroom.jpg
-│       └── boat1-bathroom-jacuzzi.jpg
+│   └── luxury/           # one folder per boat category
+│       ├── luxury-exterior-dusk.jpg
+│       ├── luxury-living-lounge.jpg
+│       ├── luxury-guests-lounge.jpg
+│       ├── luxury-dining-nook.jpg
+│       ├── luxury-daybed-lake-view.jpg
+│       ├── luxury-bedroom.jpg
+│       └── luxury-bathroom-jacuzzi.jpg
 ├── boat_lux/             # Version 01: Luxury Resort
 │   ├── index.html        # Page layout, SEO tags, SVG icon sprite
 │   ├── styles.css        # All styling; brand colours and fonts are in :root
@@ -48,7 +48,7 @@ boating/
 
 ### Photo naming
 
-Photos live in `assets/<boat>/` and are named `<boat>-<what-it-shows>.jpg`: lowercase, words separated by hyphens, no spaces. For example `boat1-bedroom.jpg`. Versions reference them with a relative path such as `../assets/boat1/boat1-bedroom.jpg`.
+Photos are grouped by boat category (not by boat name) in `assets/<category>/` and named `<category>-<what-it-shows>.jpg`: lowercase, words separated by hyphens, no spaces. For example `assets/luxury/luxury-bedroom.jpg`. Versions reference them with a relative path such as `../assets/luxury/luxury-bedroom.jpg`. If a category has more than one boat, add a number: `luxury-2-bedroom.jpg`.
 
 ### Adding a new version
 
@@ -57,7 +57,7 @@ Photos live in `assets/<boat>/` and are named `<boat>-<what-it-shows>.jpg`: lowe
 3. Add an entry to the `VERSIONS` list in the root `index.html`:
    ```js
    { folder: "boat_classic", name: "Classic Kerala", description: "…",
-     image: "assets/boat1/boat1-exterior-dusk.jpg", colors: ["#…", "#…"] },
+     image: "assets/luxury/luxury-exterior-dusk.jpg", colors: ["#…", "#…"] },
    ```
 4. Commit and push. The new card appears on the chooser.
 
@@ -112,15 +112,15 @@ Each boat is one object. To add a boat, copy an existing one and change the valu
 
 ```js
 {
-  id: "royal-lagoon",            // unique, no spaces
-  name: "Royal Lagoon",
+  id: "luxury-signature",        // unique, no spaces
+  name: "Signature Luxury Houseboat",
   category: "Luxury",            // must match a name in CATEGORIES
   bedrooms: 3,                   // 1–6
   guests: 6,
   idealFor: "Honeymoons & anniversaries", // shown as "Ideal for …" on the card
   description: "Short paragraph shown in the details popup.",
   features: ["ac", "bath", "deck", "lounge", "wifi", "tv", "chef", "meals", "jacuzzi", "sunset"],
-  images: ["images/royal-lagoon-1.jpg", "images/royal-lagoon-2.jpg", "..."],
+  images: ["../assets/luxury/luxury-exterior-dusk.jpg", "../assets/luxury/luxury-bedroom.jpg", "..."],
   included: [...DEFAULT_INCLUDED, "Jacuzzi use"],   // optional
   excluded: [...DEFAULT_EXCLUDED],                   // optional
 }
@@ -181,7 +181,7 @@ When the form is submitted, required fields are checked, then a formatted messag
 
 👤 Name: Anita Nair
 📞 Phone: +91 98765 43210
-🏠 Houseboat: Royal Lagoon (Luxury, 3BR)
+🏠 Houseboat: Signature Luxury Houseboat (Luxury, 3BR)
 🌙 Cruise: Overnight · 2 nights
 🛏️ Bedrooms: 3
 📅 Check-in: 12 Dec 2026
@@ -230,7 +230,7 @@ The look is meant to feel like a luxury resort: an elegant serif for headings wi
 - [ ] Update the phone, email, location, map search and social links in `CONFIG`.
 - [ ] Rename `CATEGORIES` to match your fleet.
 - [ ] Replace the boats, descriptions and "Ideal for" lines in `BOATS` with your real fleet.
-- [ ] Replace the remaining placeholder images. The hero, intro, the first boat (Royal Lagoon) and 5 gallery photos already use `assets/boat1/`; every other `ph("...")` call still loads a random stock photo. Add photos as `assets/<boat>/<boat>-<description>.jpg` and reference them as `"../assets/..."`.
+- [ ] Replace the remaining placeholder images. The hero, intro, the Signature Luxury Houseboat card and 5 gallery photos already use `assets/luxury/`; every other `ph("...")` call still loads a random stock photo. Add photos as `assets/<category>/<category>-<description>.jpg` and reference them as `"../assets/..."`.
 - [ ] Review the placeholder text in `boat_lux/index.html`: the hero tagline, the FAQ answers and the inclusions.
 - [ ] Replace the sample `TESTIMONIALS` with real guest reviews.
 - [ ] If you move to a custom domain, update `<link rel="canonical">` and the `og:image` URLs.
