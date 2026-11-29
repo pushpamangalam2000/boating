@@ -29,14 +29,24 @@ The repo holds **several design versions** side by side. The root page is a choo
 boating/
 ├── index.html            # Version chooser (landing page for the client)
 ├── assets/               # Shared photos, used by every version
-│   └── luxury/           # one folder per boat category
-│       ├── luxury-exterior-dusk.jpg
-│       ├── luxury-living-lounge.jpg
-│       ├── luxury-guests-lounge.jpg
-│       ├── luxury-dining-nook.jpg
-│       ├── luxury-daybed-lake-view.jpg
-│       ├── luxury-bedroom.jpg
-│       └── luxury-bathroom-jacuzzi.jpg
+│   ├── luxury/           # one folder per boat type
+│   │   ├── luxury-exterior-dusk.jpg
+│   │   ├── luxury-living-lounge.jpg
+│   │   ├── luxury-guests-lounge.jpg
+│   │   ├── luxury-dining-nook.jpg
+│   │   ├── luxury-daybed-lake-view.jpg
+│   │   ├── luxury-bedroom.jpg
+│   │   └── luxury-bathroom-jacuzzi.jpg
+│   └── luxury-jacuzzi/   # single-bedroom luxury houseboat with jacuzzi
+│       ├── luxury-jacuzzi-exterior-poster.jpg
+│       ├── luxury-jacuzzi-sunset-lounge-guests.jpg
+│       ├── luxury-jacuzzi-living-dining.jpg
+│       ├── luxury-jacuzzi-lounge-wicker-chairs.jpg
+│       ├── luxury-jacuzzi-front-lounge-helm.jpg
+│       ├── luxury-jacuzzi-dining-family.jpg
+│       ├── luxury-jacuzzi-bedroom.jpg
+│       ├── luxury-jacuzzi-bedroom-wide.jpg
+│       └── luxury-jacuzzi-jacuzzi-bathtub.jpg
 ├── boat_lux/             # Version 01: Luxury Resort
 │   ├── index.html        # Page layout, SEO tags, SVG icon sprite
 │   ├── styles.css        # All styling; brand colours and fonts are in :root
