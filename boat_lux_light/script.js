@@ -20,7 +20,7 @@ const CONFIG = {
   location: "Finishing Point, Punnamada, Alappuzha, Kerala 688013",
   mapQuery: "Alappuzha Boat Jetty, Kerala", // what the footer map searches for
   generalMessage: "Hi, I'd like to know more about your houseboats.",
-  heroImage: "../assets/backwaters/backwaters-palms-canal.jpg",
+  heroImage: "../assets/backwaters/backwaters-calm-canal.jpg",
   social: {
     instagram: "https://instagram.com/",
     facebook: "https://facebook.com/",

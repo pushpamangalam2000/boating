@@ -49,7 +49,7 @@ boating/
 │   │   ├── luxury-jacuzzi-bedroom-wide.jpg
 │   │   └── luxury-jacuzzi-jacuzzi-bathtub.jpg
 │   └── backwaters/       # scenery (not boats)
-│       └── backwaters-palms-canal.jpg   # CC BY 4.0, see Photo credits
+│       └── backwaters-calm-canal.jpg    # Pexels licence, see Photo credits
 ├── boat_lux/             # Version 01: Luxury Resort
 │   ├── index.html        # Page layout, SEO tags, SVG icon sprite
 │   ├── styles.css        # All styling; brand colours and fonts are in :root
@@ -261,5 +261,5 @@ Works in current versions of Chrome, Edge, Firefox and Safari, including mobile.
 
 ## Photo credits
 
-- `assets/backwaters/backwaters-palms-canal.jpg`: "Kerala backwaters, Palm trees, India" by Vyacheslav Argenberg, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Palm_trees,_India.jpg), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credited in the Version 02 footer. Keep that credit while the photo is used, or replace it with your own backwaters photo.
+- `assets/backwaters/backwaters-calm-canal.jpg`: "Serene Kerala Backwaters Landscape" by Stijn Dijkstra on [Pexels](https://www.pexels.com/photo/serene-kerala-backwaters-landscape-photography-29988973/). The [Pexels licence](https://www.pexels.com/license/) allows free commercial use with no attribution required; a courtesy credit is in the Version 02 footer.
 - All other photos in `assets/` belong to the business.
