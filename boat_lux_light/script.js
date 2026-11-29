@@ -103,7 +103,27 @@ const BOATS = [
     ],
     included: [...DEFAULT_INCLUDED, "Jacuzzi use"],
   },
-];
+  {
+    id: "luxury-upperdeck",
+    name: "Luxury Upper-Deck Houseboat",
+    category: "Luxury",
+    bedrooms: 2,
+    guests: 6,        // overnight capacity
+    dayGuests: 10,    // day cruise capacity
+    idealFor: "Families & small groups",
+    description: "A bright, modern two-level houseboat with green velvet lounges, cane-backed dining chairs, a sunlit sit-out and an open upper deck where breakfast comes with a view across Vembanad Lake.",
+    features: ["ac", "bath", "deck", "chef", "meals", "sunset"],
+    images: [
+      "../assets/luxury-upperdeck/luxury-upperdeck-exterior-lake.jpg",
+      "../assets/luxury-upperdeck/luxury-upperdeck-living-dining-lake-view.jpg",
+      "../assets/luxury-upperdeck/luxury-upperdeck-deck-dining-lake-view.jpg",
+      "../assets/luxury-upperdeck/luxury-upperdeck-bedroom-tea-tray.jpg",
+      "../assets/luxury-upperdeck/luxury-upperdeck-living-sofa.jpg",
+      "../assets/luxury-upperdeck/luxury-upperdeck-dining-table.jpg",
+      "../assets/luxury-upperdeck/luxury-upperdeck-sit-out-lounge.jpg",
+      "../assets/luxury-upperdeck/luxury-upperdeck-bathroom.jpg",
+    ],
+  },];
 
 /* ---------- 4. ACTIVITIES ---------- */
 const ACTIVITIES = [
@@ -126,7 +146,7 @@ const GALLERY = [
   { src: "../assets/backwaters/backwaters-palms-lake.jpg",            alt: "Coconut palms along the lake shore" },
   { src: "../assets/luxury-jacuzzi/luxury-jacuzzi-jacuzzi-bathtub.jpg", alt: "Jacuzzi bath with rose petals" },
   { src: "../assets/backwaters/backwaters-calm-lake-canoe.jpg",       alt: "A lone canoe on the still lake" },
-  { src: "../assets/luxury/luxury-bedroom.jpg",                       alt: "Luxury houseboat bedroom" },
+  { src: "../assets/luxury-upperdeck/luxury-upperdeck-deck-dining-lake-view.jpg", alt: "Upper-deck table looking out over the lake" },
   { src: "../assets/luxury-jacuzzi/luxury-jacuzzi-lounge-wicker-chairs.jpg", alt: "Wicker lounge with lake views" },
 ];
 

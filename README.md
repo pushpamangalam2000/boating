@@ -14,6 +14,7 @@ The repo holds **several design versions** side by side. The root page is a choo
 | Version 01: Luxury Resort | https://pushpamangalam2000.github.io/boating/boat_lux/ |
 | Version 02: Luxury Light | https://pushpamangalam2000.github.io/boating/boat_lux_light/ |
 | Version 03: Blue Horizon | https://pushpamangalam2000.github.io/boating/boat_lux_v3/ |
+| Version 04: Blue Horizon Clean | https://pushpamangalam2000.github.io/boating/boat_lux_v4/ |
 
 ---
 
@@ -31,38 +32,13 @@ The repo holds **several design versions** side by side. The root page is a choo
 boating/
 ├── index.html            # Version chooser (landing page for the client)
 ├── assets/               # Shared photos, used by every version
-│   ├── luxury/           # one folder per boat type
-│   │   ├── luxury-exterior-dusk.jpg
-│   │   ├── luxury-living-lounge.jpg
-│   │   ├── luxury-guests-lounge.jpg
-│   │   ├── luxury-dining-nook.jpg
-│   │   ├── luxury-daybed-lake-view.jpg
-│   │   ├── luxury-bedroom.jpg
-│   │   └── luxury-bathroom-jacuzzi.jpg
-│   ├── luxury-jacuzzi/   # luxury houseboat with jacuzzi
-│   │   ├── luxury-jacuzzi-exterior-poster.jpg
-│   │   ├── luxury-jacuzzi-sunset-lounge-guests.jpg
-│   │   ├── luxury-jacuzzi-living-dining.jpg
-│   │   ├── luxury-jacuzzi-lounge-wicker-chairs.jpg
-│   │   ├── luxury-jacuzzi-front-lounge-helm.jpg
-│   │   ├── luxury-jacuzzi-dining-family.jpg
-│   │   ├── luxury-jacuzzi-bedroom.jpg
-│   │   ├── luxury-jacuzzi-bedroom-wide.jpg
-│   │   └── luxury-jacuzzi-jacuzzi-bathtub.jpg
-│   ├── backwaters/       # scenery (not boats)
-│   │   ├── backwaters-calm-canal.jpg        # Version 02 banner (Pexels)
-│   │   ├── backwaters-palms-lake.jpg        # gallery (Pexels)
-│   │   ├── backwaters-calm-lake-canoe.jpg   # gallery, v3 closing (Pexels)
-│   │   ├── blue-horizon-sea.jpg             # Version 03 banner (Pexels)
-│   │   ├── greenery-canal-bridge.jpg        # Version 03 "Why Alleppey" (Pexels)
-│   │   └── greenery-paddy-palms.jpg         # Version 03 "Why Alleppey" (Pexels)
-│   └── experiences/      # one photo per boating experience
-│       ├── shikara-canal.jpg                # CC BY 4.0, see Photo credits
-│       ├── kayaking-lake.jpg                # Pexels
-│       ├── canoe-calm-lake.jpg              # Pexels
-│       ├── speedboat-alappuzha.jpg          # Pexels
-│       ├── motorboat-backwaters.jpg         # Pexels
-│       └── fishing-boat.jpg                 # Pexels
+│   │                     # Each folder has a details.md: boat specs, what every photo shows,
+│   │                     #   where it is used and its source / licence
+│   ├── luxury/           # Signature Luxury Houseboat (3 bedrooms), 7 photos
+│   ├── luxury-jacuzzi/   # Luxury Jacuzzi Houseboat (2 bedrooms), 9 photos
+│   ├── luxury-upperdeck/ # Luxury Upper-Deck Houseboat (2 bedrooms, 6 overnight / 10 day), 9 photos
+│   ├── backwaters/       # scenery, not boats (Pexels): banners, gallery, "Why Alleppey"
+│   └── experiences/      # one photo per boating experience (Pexels + one CC BY photo)
 ├── boat_lux/             # Version 01: Luxury Resort
 │   ├── index.html        # Page layout, SEO tags, SVG icon sprite
 │   ├── styles.css        # All styling; brand colours and fonts are in :root
@@ -72,6 +48,8 @@ boating/
 ├── boat_lux_v3/          # Version 03: Blue Horizon (copy of boat_lux_light: sea-horizon banner,
 │                         #   greenery in "Why Alleppey", About Us carousel, 4 experiences,
 │                         #   closing "Your Alappuzha escape starts here", brighter gallery/footer)
+├── boat_lux_v4/          # Version 04: Blue Horizon Clean (copy of boat_lux_v3 with one photo in
+│                         #   "Why Alleppey"; overrides at the end of its styles.css)
 ├── design.md             # Original design brief
 ├── README.md             # This file
 └── .nojekyll             # Tells GitHub Pages to serve files as they are
@@ -79,7 +57,7 @@ boating/
 
 ### Photo naming
 
-Photos are grouped by boat category (not by boat name) in `assets/<category>/` and named `<category>-<what-it-shows>.jpg`: lowercase, words separated by hyphens, no spaces. For example `assets/luxury/luxury-bedroom.jpg`. Versions reference them with a relative path such as `../assets/luxury/luxury-bedroom.jpg`. If a category has more than one boat, add a number: `luxury-2-bedroom.jpg`.
+Photos are grouped by boat category (not by boat name) in `assets/<category>/` and named `<category>-<what-it-shows>.jpg`: lowercase, words separated by hyphens, no spaces. For example `assets/luxury/luxury-bedroom.jpg`. Versions reference them with a relative path such as `../assets/luxury/luxury-bedroom.jpg`. If a category has more than one boat, give each boat its own folder named after its category and a generic feature, never its real name (for example `assets/luxury-jacuzzi/` and `assets/luxury-upperdeck/`), and add a `details.md` listing its specs and photos.
 
 ### Adding a new version
 
@@ -257,7 +235,7 @@ The look is meant to feel like a luxury resort: an elegant serif for headings wi
 - [ ] Update the phone, email, location, map search and social links in `CONFIG`.
 - [ ] Rename `CATEGORIES` to match your fleet.
 - [ ] Replace the boats, descriptions and "Ideal for" lines in `BOATS` with your real fleet.
-- [ ] Add more boats to `BOATS` as you share their photos (only the two real Luxury boats are listed now). Put photos in `assets/<boat-type>/` and never use boat names.
+- [ ] Add more boats to `BOATS` as you share their photos (the three real Luxury boats are listed now). Put photos in `assets/<boat-type>/` and never use boat names.
 - [ ] Review the placeholder text in `boat_lux/index.html`: the hero tagline, the FAQ answers and the inclusions.
 - [ ] Replace the sample `TESTIMONIALS` with real guest reviews.
 - [ ] If you move to a custom domain, update `<link rel="canonical">` and the `og:image` URLs.
@@ -284,7 +262,7 @@ Works in current versions of Chrome, Edge, Firefox and Safari, including mobile.
   - `experiences/speedboat-alappuzha.jpg`: [Pexels 36025365](https://www.pexels.com/photo/36025365/)
   - `experiences/motorboat-backwaters.jpg`: [Pexels 15612478](https://www.pexels.com/photo/15612478/)
   - `experiences/fishing-boat.jpg`: [Pexels 11500437](https://www.pexels.com/photo/11500437/)
-- **Wikimedia Commons, CC BY 4.0 (credit required, shown in the footer of both versions):**
+- **Wikimedia Commons, CC BY 4.0 (credit required, shown in the footer of every version):**
   - `experiences/shikara-canal.jpg`: "Kerala backwaters, Boat, India" by Vyacheslav Argenberg ([source](https://commons.wikimedia.org/wiki/File:Kerala_backwaters,_Boat,_India.jpg))
-- All photos in `assets/luxury/` and `assets/luxury-jacuzzi/` belong to the business.
+- All photos in `assets/luxury/`, `assets/luxury-jacuzzi/` and `assets/luxury-upperdeck/` belong to the business.
 - No random placeholder images are used anywhere. Alappuzha is flat backwater country, so don't use photos with hills or mountains.
