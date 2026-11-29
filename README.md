@@ -86,9 +86,10 @@ The sections below describe the **boat_lux** version.
 |---|---------|-------|
 | 1 | Sticky header | Stays at the top and turns solid on scroll, with a mobile menu and a "Chat on WhatsApp" button |
 | 2 | Hero | Full-screen photo, headline and two buttons |
+| 2b | Services strip | Quick-link chips under the banner (Houseboat Stays, Shikara, Kayaking, Speed Boating, Jet Ski, …). Edit the `SERVICES` list in `script.js`; each chip opens the enquiry form with that activity selected |
 | 3 | Why Alleppey | Intro story and 4 highlight cards |
 | 4 | Houseboats | Category filters, cards with photo carousels, "View Details" popup and an Enquire button |
-| 5 | Boating experiences | 8 image-led activity cards with duration and an Enquire link |
+| 5 | Boating experiences | 14 image-led activity cards with duration and an Enquire link |
 | 6 | Gallery | Photo grid that opens photos large, with arrow-key and swipe navigation |
 | 7 | Enquiry form | Fields change with the enquiry type and the message is sent through WhatsApp |
 | 8 | Testimonials | Rotating reviews with star ratings |

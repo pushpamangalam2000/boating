@@ -573,3 +573,26 @@ dialog::backdrop { background: rgba(10, 32, 35, .8); backdrop-filter: blur(6px);
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Services strip (under the banner) ---------- */
+.services { background: var(--ivory); border-bottom: 1px solid var(--line); padding: 36px 0; position: relative; z-index: 2; }
+.services__inner { display: grid; gap: 18px; }
+@media (min-width: 1100px) { .services__inner { grid-template-columns: 180px 1fr; align-items: center; gap: 32px; } }
+.services__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (min-width: 1100px) { .services__head { flex-direction: column; align-items: flex-start; } }
+.services__head .eyebrow { margin: 0; }
+.services__head .link-arrow { color: var(--lagoon-700); }
+.services__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) {
+  .services__list { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; scrollbar-width: none; margin-right: -16px; }
+  .services__list::-webkit-scrollbar { display: none; }
+  .services__list li { scroll-snap-align: start; flex-shrink: 0; }
+}
+.service {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none;
+  font-size: .86rem; font-weight: 400; white-space: nowrap; transition: border-color .3s, background .3s, color .3s, transform .3s var(--ease);
+}
+.service:hover { border-color: var(--champagne); background: var(--sand); transform: translateY(-2px); }
+.service__icon { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--lagoon-900); color: var(--champagne-light); flex-shrink: 0; }
+.service__icon .icon { width: 16px; height: 16px; }
