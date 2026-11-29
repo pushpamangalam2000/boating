@@ -146,7 +146,7 @@ p { margin: 0 0 1.1em; }
 .header__wa:hover { background: var(--champagne); border-color: var(--champagne); color: var(--ink); }
 .nav-toggle { display: none; }
 
-@media (max-width: 1040px) {
+@media (max-width: 1200px) {
   .header__wa span { display: none; }
   .header__wa { padding: 11px; margin-left: auto; border-radius: 50%; }
   .nav-toggle {
@@ -596,3 +596,11 @@ dialog::backdrop { background: rgba(10, 32, 35, .8); backdrop-filter: blur(6px);
 .service:hover { border-color: var(--champagne); background: var(--sand); transform: translateY(-2px); }
 .service__icon { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--lagoon-900); color: var(--champagne-light); flex-shrink: 0; }
 .service__icon .icon { width: 16px; height: 16px; }
+
+/* Longer brand name: let the header logo wrap to two lines on phones */
+@media (max-width: 600px) {
+  .logo { white-space: normal; font-size: 1.05rem; line-height: 1.1; max-width: 170px; }
+}
+/* Keep the brand and menu items on one line on desktop */
+.logo, .nav a { white-space: nowrap; }
+@media (min-width: 1201px) { .logo { font-size: 1.3rem; } .nav a { padding: 8px 10px; } .header__inner { gap: 22px; } }

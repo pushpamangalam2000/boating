@@ -1,4 +1,4 @@
-# Alleppey Houseboats & Backwater Tours Website
+# Alappuzha Backwater Escapes – Website
 
 A responsive single-page website for a houseboat and backwater tour company in Alappuzha (Alleppey), Kerala. It shows the houseboat fleet by category and the boating experiences on offer. Customers send enquiries over **WhatsApp**: every enquiry opens WhatsApp with a message already written.
 
@@ -86,10 +86,10 @@ The sections below describe the **boat_lux** version.
 |---|---------|-------|
 | 1 | Sticky header | Stays at the top and turns solid on scroll, with a mobile menu and a "Chat on WhatsApp" button |
 | 2 | Hero | Full-screen photo, headline and two buttons |
-| 2b | Services strip | Quick-link chips under the banner (Houseboat Stays, Shikara, Kayaking, Speed Boating, Jet Ski, …). Edit the `SERVICES` list in `script.js`; each chip opens the enquiry form with that activity selected |
+| 2b | Services strip | Quick-link chips under the banner (Houseboat Stays, Shikara, Kayaking, Speed Boating, Canoe, Sunset Cruises, Fishing). Edit the `SERVICES` list in `script.js`; each chip opens the enquiry form with that activity selected |
 | 3 | Why Alleppey | Intro story and 4 highlight cards |
 | 4 | Houseboats | Category filters, cards with photo carousels, "View Details" popup and an Enquire button |
-| 5 | Boating experiences | 14 image-led activity cards with duration and an Enquire link |
+| 5 | Boating experiences | 9 image-led activity cards with duration and an Enquire link |
 | 6 | Gallery | Photo grid that opens photos large, with arrow-key and swipe navigation |
 | 7 | Enquiry form | Fields change with the enquiry type and the message is sent through WhatsApp |
 | 8 | Testimonials | Rotating reviews with star ratings |
@@ -107,8 +107,8 @@ Everything you need to edit is at the **top of `boat_lux/script.js`**.
 
 ```js
 const CONFIG = {
-  businessName: "Alleppey Backwater Houseboats",
-  shortName: "Backwater Houseboats",
+  businessName: "Alappuzha Backwater Escapes",
+  shortName: "Alappuzha Backwater Escapes",
   whatsappNumber: "919876543210", // international format, NO "+" or spaces
   phone: "+91 98765 43210",
   email: "hello@example.com",
@@ -193,7 +193,7 @@ The form changes based on the **enquiry type**:
 When the form is submitted, required fields are checked, then a formatted message like this opens in WhatsApp:
 
 ```
-🛶 *New Enquiry – Backwater Houseboats*
+🛶 *New Enquiry – Alappuzha Backwater Escapes*
 
 👤 Name: Anita Nair
 📞 Phone: +91 98765 43210

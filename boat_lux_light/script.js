@@ -1,5 +1,5 @@
 /* =========================================================
-   Alleppey Houseboats – site script
+   Alappuzha Backwater Escapes – site script
    ---------------------------------------------------------
    1. CONFIG       → business name, WhatsApp number, phone, location
    2. FEATURES     → icon + label for every boat feature
@@ -12,8 +12,8 @@
 
 /* ---------- 1. CONFIG: edit these before going live ---------- */
 const CONFIG = {
-  businessName: "Alleppey Backwater Houseboats",
-  shortName: "Backwater Houseboats",
+  businessName: "Alappuzha Backwater Escapes",
+  shortName: "Alappuzha Backwater Escapes",
   whatsappNumber: "919876543210", // international format, NO "+" or spaces
   phone: "+91 98765 43210",
   email: "hello@example.com",
@@ -218,12 +218,7 @@ const ACTIVITIES = [
   { id: "canoe",     name: "Country Canoe Village Tour", duration: "2 – 3 hrs",      image: ph("country-canoe", 900, 600),  description: "A hand-rowed wooden canoe tour with stops at a toddy shop and coir makers." },
   { id: "speedboat", name: "Speed Boat Ride",            duration: "30 min",         image: ph("speed-boat", 900, 600),     description: "A fast ride across the open water of Vembanad Lake, past fishing nets and islands." },
   { id: "motorboat", name: "Motor Boat Group Cruise",    duration: "2 – 4 hrs",      image: ph("motor-boat", 900, 600),     description: "A private motor boat for groups of up to 20. Pick your own route and stops." },
-  { id: "jetski",    name: "Jet Ski Ride",               duration: "15 – 30 min",    image: ph("jet-ski", 900, 600),        description: "A thrilling ride on open lake water with a trained instructor and full safety gear." },
-  { id: "pedalboat", name: "Pedal Boating",              duration: "30 – 60 min",    image: ph("pedal-boat", 900, 600),     description: "An easy, relaxed paddle by the lakeside, perfect for families with children." },
   { id: "fishing",   name: "Traditional Fishing Trip",   duration: "2 – 3 hrs",      image: ph("fishing-trip", 900, 600),   description: "Cast nets and lines with local fishermen, then have your catch cooked Kerala-style." },
-  { id: "birding",   name: "Bird Watching Cruise",       duration: "6 – 9 AM",       image: ph("bird-watching", 900, 600),  description: "A quiet dawn cruise to spot kingfishers, egrets, cormorants and migratory birds." },
-  { id: "village",   name: "Village Walk & Coir Making", duration: "2 hrs",          image: ph("village-walk", 900, 600),   description: "Walk island paths, watch coir rope-making and toddy tapping, and meet local families." },
-  { id: "cooking",   name: "Kerala Cooking Class",       duration: "1.5 hrs",        image: ph("cooking-class", 900, 600),  description: "Cook karimeen, appam and coconut curries with the onboard chef, then enjoy your meal." },
 ];
 
 /* ---------- 5. GALLERY (vary the height for the masonry look) ---------- */
@@ -874,12 +869,9 @@ const SERVICES = [
   { label: "Shikara Rides",     icon: "i-boat",   activity: "shikara" },
   { label: "Kayaking",          icon: "i-paddle", activity: "kayak" },
   { label: "Speed Boating",     icon: "i-bolt",   activity: "speedboat" },
-  { label: "Jet Ski",           icon: "i-bolt",   activity: "jetski" },
   { label: "Canoe Village Tours", icon: "i-paddle", activity: "canoe" },
   { label: "Sunset Cruises",    icon: "i-sunset", activity: "sunset" },
   { label: "Fishing Trips",     icon: "i-pool",   activity: "fishing" },
-  { label: "Bird Watching",     icon: "i-sunset", activity: "birding" },
-  { label: "Cooking Classes",   icon: "i-meal",   activity: "cooking" },
 ];
 
 function renderServices() {
