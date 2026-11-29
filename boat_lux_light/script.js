@@ -14,8 +14,8 @@
 const CONFIG = {
   businessName: "Alappuzha Backwater Escapes",
   shortName: "Alappuzha Backwater Escapes",
-  whatsappNumber: "919876543210", // international format, NO "+" or spaces
-  phone: "+91 98765 43210",
+  whatsappNumber: "919995310119", // international format, NO "+" or spaces
+  phone: "+91 99953 10119",
   email: "hello@example.com",
   location: "Finishing Point, Punnamada, Alappuzha, Kerala 688013",
   mapQuery: "Alappuzha Boat Jetty, Kerala", // what the footer map searches for
@@ -127,15 +127,14 @@ const BOATS = [
 
 /* ---------- 4. ACTIVITIES ---------- */
 const ACTIVITIES = [
-  { id: "shikara",   name: "Shikara Ride",               duration: "1 – 3 hrs",      image: "../assets/experiences/shikara-canal.jpg",   description: "A canopied canal cruise through narrow waterways too small for houseboats." },
-  { id: "day-cruise", name: "Day Cruise Houseboat",      duration: "11 AM – 5 PM",   image: "../assets/luxury-jacuzzi/luxury-jacuzzi-front-lounge-helm.jpg",     description: "A full day on the lake with a Kerala lunch on board, tea and snacks, back by sunset." },
-  { id: "overnight", name: "Overnight Houseboat Stay",   duration: "12 PM – 9 AM",   image: "../assets/luxury/luxury-exterior-dusk.jpg", description: "Cruise, anchor by a village, enjoy dinner under the stars and wake to misty mornings." },
-  { id: "sunset",    name: "Sunset Cruise",              duration: "4 – 6:30 PM",    image: "../assets/luxury-jacuzzi/luxury-jacuzzi-sunset-lounge-guests.jpg",  description: "Golden-hour views over Vembanad Lake with chai and banana fritters." },
-  { id: "kayak",     name: "Village Canal Kayaking",     duration: "3 hrs",          image: "../assets/experiences/kayaking-lake.jpg",description: "Paddle silent canals at dawn and spot kingfishers, herons and village life." },
-  { id: "canoe",     name: "Country Canoe Village Tour", duration: "2 – 3 hrs",      image: "../assets/experiences/canoe-calm-lake.jpg",  description: "A hand-rowed wooden canoe tour with stops at a toddy shop and coir makers." },
-  { id: "speedboat", name: "Speed Boat Ride",            duration: "30 min",         image: "../assets/experiences/speedboat-alappuzha.jpg",     description: "A fast ride across the open water of Vembanad Lake, past fishing nets and islands." },
-  { id: "motorboat", name: "Motor Boat Group Cruise",    duration: "2 – 4 hrs",      image: "../assets/experiences/motorboat-backwaters.jpg",     description: "A private motor boat for groups of up to 20. Pick your own route and stops." },
-  { id: "fishing",   name: "Traditional Fishing Trip",   duration: "2 – 3 hrs",      image: "../assets/experiences/fishing-boat.jpg",   description: "Cast nets and lines with local fishermen, then have your catch cooked Kerala-style." },
+  { id: "shikara",   name: "Shikara Ride",               image: "../assets/experiences/shikara-canal.jpg",   description: "A canopied canal cruise through narrow waterways too small for houseboats." },
+  { id: "day-cruise", name: "Day Cruise Houseboat",      image: "../assets/luxury-jacuzzi/luxury-jacuzzi-front-lounge-helm.jpg",     description: "A full day on the lake with a Kerala lunch on board, tea and snacks, back by sunset." },
+  { id: "overnight", name: "Overnight Houseboat Stay",   image: "../assets/luxury/luxury-exterior-dusk.jpg", description: "Cruise, anchor by a village, enjoy dinner under the stars and wake to misty mornings." },
+  { id: "sunset",    name: "Sunset Cruise",              image: "../assets/luxury-jacuzzi/luxury-jacuzzi-sunset-lounge-guests.jpg",  description: "Golden-hour views over Vembanad Lake with chai and banana fritters." },
+  { id: "kayak",     name: "Village Canal Kayaking",     image: "../assets/experiences/kayaking-lake.jpg",description: "Paddle silent canals at dawn and spot kingfishers, herons and village life." },
+  { id: "canoe",     name: "Country Canoe Village Tour", image: "../assets/experiences/canoe-calm-lake.jpg",  description: "A hand-rowed wooden canoe tour with stops at a toddy shop and coir makers." },
+  { id: "speedboat", name: "Speed Boat Ride",            image: "../assets/experiences/speedboat-alappuzha.jpg",     description: "A fast ride across the open water of Vembanad Lake, past fishing nets and islands." },
+  { id: "motorboat", name: "Motor Boat Group Cruise",    image: "../assets/experiences/motorboat-backwaters.jpg",     description: "A private motor boat for groups of up to 20. Pick your own route and stops." },
 ];
 
 /* ---------- 5. GALLERY: real photos only (our boats + Alappuzha backwaters) ---------- */
@@ -411,7 +410,6 @@ function renderActivities() {
     <article class="activity-card reveal">
       <div class="activity-card__img">
         <img src="${a.image}" alt="${esc(a.name)} in Alleppey" loading="lazy" width="900" height="600">
-        <span class="activity-card__duration">${icon("i-clock")}${esc(a.duration)}</span>
       </div>
       <div class="activity-card__body">
         <h3>${esc(a.name)}</h3>
@@ -696,7 +694,6 @@ const SERVICES = [
   { label: "Speed Boating",     icon: "i-bolt",   activity: "speedboat" },
   { label: "Canoe Village Tours", icon: "i-paddle", activity: "canoe" },
   { label: "Sunset Cruises",    icon: "i-sunset", activity: "sunset" },
-  { label: "Fishing Trips",     icon: "i-pool",   activity: "fishing" },
 ];
 
 function renderServices() {

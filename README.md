@@ -80,10 +80,10 @@ The sections below describe the **boat_lux** version.
 |---|---------|-------|
 | 1 | Sticky header | Stays at the top and turns solid on scroll, with a mobile menu and a "Chat on WhatsApp" button |
 | 2 | Hero | Full-screen photo, headline and two buttons |
-| 2b | Services strip | Quick-link chips under the banner (Houseboat Stays, Shikara, Kayaking, Speed Boating, Canoe, Sunset Cruises, Fishing). Edit the `SERVICES` list in `script.js`; each chip opens the enquiry form with that activity selected |
+| 2b | Services strip | Quick-link chips under the banner (Houseboat Stays, Shikara, Kayaking, Speed Boating, plus Canoe and Sunset Cruises in Versions 01–02). Edit the `SERVICES` list in `script.js`; each chip opens the enquiry form with that activity selected |
 | 3 | Why Alleppey | Intro story and 4 highlight cards |
 | 4 | Houseboats | Category filters, cards with photo carousels, "View Details" popup and an Enquire button |
-| 5 | Boating experiences | 9 image-led activity cards with duration and an Enquire link |
+| 5 | Boating experiences | Image-led activity cards (8 in Versions 01–02, 3 in Versions 03–04: shikara, kayaking, speed boat) with an Enquire link |
 | 6 | Gallery | 8 real photos (our boats and Alappuzha backwaters) in a grid that opens photos large, with arrow-key and swipe navigation |
 | 7 | Enquiry form | Short form: houseboat category or activity, date, adults, optional name. Sent through WhatsApp |
 | 8 | Testimonials | Rotating reviews with star ratings |
@@ -103,8 +103,8 @@ Everything you need to edit is at the **top of `boat_lux/script.js`**.
 const CONFIG = {
   businessName: "Alappuzha Backwater Escapes",
   shortName: "Alappuzha Backwater Escapes",
-  whatsappNumber: "919876543210", // international format, NO "+" or spaces
-  phone: "+91 98765 43210",
+  whatsappNumber: "919995310119", // international format, NO "+" or spaces
+  phone: "+91 99953 10119",
   email: "hello@example.com",
   location: "Finishing Point, Punnamada, Alappuzha, Kerala 688013",
   mapQuery: "Alappuzha Boat Jetty, Kerala",
@@ -231,7 +231,7 @@ The look is meant to feel like a luxury resort: an elegant serif for headings wi
 
 ## Before going live
 
-- [ ] Set `whatsappNumber` in `CONFIG` to your number in international format without `+` (e.g. `919876543210`).
+- [x] `whatsappNumber` is set to the real enquiry number (+91 99953 10119).
 - [ ] Update the phone, email, location, map search and social links in `CONFIG`.
 - [ ] Rename `CATEGORIES` to match your fleet.
 - [ ] Replace the boats, descriptions and "Ideal for" lines in `BOATS` with your real fleet.

@@ -14,8 +14,8 @@
 const CONFIG = {
   businessName: "Alappuzha Backwater Escapes",
   shortName: "Alappuzha Backwater Escapes",
-  whatsappNumber: "919876543210", // international format, NO "+" or spaces
-  phone: "+91 98765 43210",
+  whatsappNumber: "919995310119", // international format, NO "+" or spaces
+  phone: "+91 99953 10119",
   email: "hello@example.com",
   location: "Finishing Point, Punnamada, Alappuzha, Kerala 688013",
   mapQuery: "Alappuzha Boat Jetty, Kerala", // what the footer map searches for
@@ -127,10 +127,9 @@ const BOATS = [
 
 /* ---------- 4. ACTIVITIES ---------- */
 const ACTIVITIES = [
-  { id: "shikara",   name: "Shikara Ride",               duration: "1 – 3 hrs",      image: "../assets/experiences/shikara-canal.jpg",   description: "A canopied canal cruise through narrow waterways too small for houseboats." },
-  { id: "kayak",     name: "Village Canal Kayaking",     duration: "3 hrs",          image: "../assets/experiences/kayaking-lake.jpg",description: "Paddle silent canals at dawn and spot kingfishers, herons and village life." },
-  { id: "speedboat", name: "Speed Boat Ride",            duration: "30 min",         image: "../assets/experiences/speedboat-alappuzha.jpg",     description: "A fast ride across the open water of Vembanad Lake, past fishing nets and islands." },
-  { id: "fishing",   name: "Traditional Fishing Trip",   duration: "2 – 3 hrs",      image: "../assets/experiences/fishing-boat.jpg",   description: "Cast nets and lines with local fishermen, then have your catch cooked Kerala-style." },
+  { id: "shikara",   name: "Shikara Ride",               image: "../assets/experiences/shikara-canal.jpg",   description: "A canopied canal cruise through narrow waterways too small for houseboats." },
+  { id: "kayak",     name: "Village Canal Kayaking",     image: "../assets/experiences/kayaking-lake.jpg",description: "Paddle silent canals at dawn and spot kingfishers, herons and village life." },
+  { id: "speedboat", name: "Speed Boat Ride",            image: "../assets/experiences/speedboat-alappuzha.jpg",     description: "A fast ride across the open water of Vembanad Lake, past fishing nets and islands." },
 ];
 
 /* ---------- 5. GALLERY: real photos only (our boats + Alappuzha backwaters) ---------- */
@@ -406,7 +405,6 @@ function renderActivities() {
     <article class="activity-card reveal">
       <div class="activity-card__img">
         <img src="${a.image}" alt="${esc(a.name)} in Alleppey" loading="lazy" width="900" height="600">
-        <span class="activity-card__duration">${icon("i-clock")}${esc(a.duration)}</span>
       </div>
       <div class="activity-card__body">
         <h3>${esc(a.name)}</h3>
@@ -689,7 +687,6 @@ const SERVICES = [
   { label: "Shikara Rides",     icon: "i-boat",   activity: "shikara" },
   { label: "Kayaking",          icon: "i-paddle", activity: "kayak" },
   { label: "Speed Boating",     icon: "i-bolt",   activity: "speedboat" },
-  { label: "Fishing Trips",     icon: "i-pool",   activity: "fishing" },
 ];
 
 function renderServices() {
@@ -732,7 +729,7 @@ const SHOWCASE = [
   },  {
     group: "Experiences", tab: "Shikara", activity: "shikara",
     image: "../assets/experiences/shikara-canal.jpg",
-    kicker: "Experience · 1 – 3 hrs",
+    kicker: "Experience",
     title: "Shikara Ride",
     text: "Slip into the narrow village canals where houseboats can't go. A canopied shikara glides past paddy fields, toddy shops and riverside homes: the quietest way to see how Kuttanad really lives.",
     meta: ["Village canals", "Private boat", "Morning or evening"],
@@ -740,7 +737,7 @@ const SHOWCASE = [
   {
     group: "Experiences", tab: "Speed Boat", activity: "speedboat",
     image: "../assets/experiences/speedboat-alappuzha.jpg",
-    kicker: "Experience · 30 min",
+    kicker: "Experience",
     title: "Speed Boat Ride",
     text: "Trade stillness for spray. A fast run across the open expanse of Vembanad Lake, past fishing nets and island villages, with an experienced skipper at the wheel and life jackets for everyone.",
     meta: ["Vembanad Lake", "Trained skipper", "Life jackets"],
@@ -748,18 +745,10 @@ const SHOWCASE = [
   {
     group: "Experiences", tab: "Kayaking", activity: "kayak",
     image: "../assets/experiences/kayaking-lake.jpg",
-    kicker: "Experience · 3 hrs",
+    kicker: "Experience",
     title: "Kayaking",
     text: "Paddle at your own rhythm through silent dawn waterways. Just you, the dip of the paddle and the call of the kingfisher, with a local guide who knows every turn of the canal.",
     meta: ["Sunrise trips", "Local guide", "Beginners welcome"],
-  },
-  {
-    group: "Experiences", tab: "Fishing", activity: "fishing",
-    image: "../assets/experiences/fishing-boat.jpg",
-    kicker: "Experience · 2 – 3 hrs",
-    title: "Traditional Fishing Trip",
-    text: "Head out with local fishermen in a wooden country boat, learn to cast the nets the way it has been done for generations, and have your catch cooked Kerala-style back on board.",
-    meta: ["Wooden country boat", "Local fishermen", "Cook your catch"],
   },
 ];
 
