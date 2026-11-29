@@ -82,8 +82,30 @@ const BOATS = [
     included: [...DEFAULT_INCLUDED, "Jacuzzi use", "24-hour AC"],
   },
   {
+    id: "luxury-jacuzzi",
+    name: "Luxury Jacuzzi Houseboat",
+    category: "Luxury",
+    bedrooms: 2,
+    guests: 6,        // overnight capacity
+    dayGuests: 10,    // day cruise capacity (optional field)
+    idealFor: "Couples, small families & premium travellers",
+    description: "A warm, handcrafted luxury houseboat with teak interiors, wicker lounges framed by wide lake windows, a private dining room and a jacuzzi bath scattered with rose petals.",
+    features: ["ac", "bath", "jacuzzi", "lounge", "chef", "meals", "sunset"],
+    images: [
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-living-dining.jpg",
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-bedroom.jpg",
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-jacuzzi-bathtub.jpg",
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-lounge-wicker-chairs.jpg",
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-front-lounge-helm.jpg",
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-sunset-lounge-guests.jpg",
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-bedroom-wide.jpg",
+      "../assets/luxury-jacuzzi/luxury-jacuzzi-dining-family.jpg",
+    ],
+    included: [...DEFAULT_INCLUDED, "Jacuzzi use"],
+  },
+  {
     id: "emerald-crown",
-    name: "Emerald Crown",
+    name: "Luxury Pool Houseboat",
     category: "Luxury",
     bedrooms: 4,
     guests: 8,
@@ -95,7 +117,7 @@ const BOATS = [
   },
   {
     id: "vembanad-pearl",
-    name: "Vembanad Pearl",
+    name: "Luxury Honeymoon Houseboat",
     category: "Luxury",
     bedrooms: 2,
     guests: 4,
@@ -107,7 +129,7 @@ const BOATS = [
   },
   {
     id: "grand-kettuvallam",
-    name: "Grand Kettuvallam",
+    name: "Premium Grand Houseboat",
     category: "Premium",
     bedrooms: 6,
     guests: 14,
@@ -118,7 +140,7 @@ const BOATS = [
   },
   {
     id: "golden-teak",
-    name: "Golden Teak",
+    name: "Premium Teak Houseboat",
     category: "Premium",
     bedrooms: 3,
     guests: 6,
@@ -129,7 +151,7 @@ const BOATS = [
   },
   {
     id: "kuttanad-breeze",
-    name: "Kuttanad Breeze",
+    name: "Premium Family Houseboat",
     category: "Premium",
     bedrooms: 5,
     guests: 10,
@@ -140,7 +162,7 @@ const BOATS = [
   },
   {
     id: "palm-grove",
-    name: "Palm Grove",
+    name: "Deluxe Two-Bedroom Houseboat",
     category: "Deluxe",
     bedrooms: 2,
     guests: 4,
@@ -151,7 +173,7 @@ const BOATS = [
   },
   {
     id: "lotus-bay",
-    name: "Lotus Bay",
+    name: "Deluxe Couples Houseboat",
     category: "Deluxe",
     bedrooms: 1,
     guests: 2,
@@ -162,7 +184,7 @@ const BOATS = [
   },
   {
     id: "village-ripple",
-    name: "Village Ripple",
+    name: "Classic One-Bedroom Houseboat",
     category: "Budget",
     bedrooms: 1,
     guests: 2,
@@ -174,7 +196,7 @@ const BOATS = [
   },
   {
     id: "paddy-song",
-    name: "Paddy Song",
+    name: "Classic Two-Bedroom Houseboat",
     category: "Budget",
     bedrooms: 2,
     guests: 5,
@@ -216,9 +238,9 @@ const GALLERY = [
 
 /* ---------- 6. TESTIMONIALS ---------- */
 const TESTIMONIALS = [
-  { name: "Ananya & Rahul", from: "Bengaluru · Honeymoon", rating: 5, text: "The Vembanad Pearl was pure magic. The crew decorated our room with flowers, the karimeen fry was unforgettable and the sunset from the top deck made us speechless." },
+  { name: "Ananya & Rahul", from: "Bengaluru · Honeymoon", rating: 5, text: "Our honeymoon houseboat was pure magic. The crew decorated our room with flowers, the karimeen fry was unforgettable and the sunset from the top deck made us speechless." },
   { name: "Mark Thompson",   from: "London, UK",            rating: 5, text: "Booking over WhatsApp was effortless. Our captain took us through tiny village canals I'd never have found on my own. The best 24 hours of our India trip." },
-  { name: "The Menon Family", from: "Dubai · Family reunion", rating: 5, text: "Fourteen of us on the Grand Kettuvallam and it never felt crowded. Grandma loved the Kerala sadya. Pickup from Kochi was on time and very smooth." },
+  { name: "The Menon Family", from: "Dubai · Family reunion", rating: 5, text: "Fourteen of us on the six-bedroom houseboat and it never felt crowded. Grandma loved the Kerala sadya. Pickup from Kochi was on time and very smooth." },
   { name: "Priya Sharma",    from: "Delhi",                 rating: 4, text: "Lovely day cruise with very warm and polite staff. The food was home-style and delicious. Go in winter if you can, the weather is perfect." },
   { name: "Lukas & Eva",     from: "Munich, Germany",       rating: 5, text: "Kayaking at sunrise followed by a shikara ride was our favourite day in Kerala. Calm, green and full of birds. Highly recommended." },
 ];
@@ -232,6 +254,8 @@ const icon = (id, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const waLink = (text) => `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
 const findBoat = (id) => BOATS.find((b) => b.id === id);
+/* "Up to 6 guests", or "6 overnight · 10 day cruise" when a day capacity is set */
+const guestText = (b) => (b.dayGuests ? `${b.guests} overnight · ${b.dayGuests} day cruise` : `Up to ${b.guests} guests`);
 const findActivity = (id) => ACTIVITIES.find((a) => a.id === id);
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -325,7 +349,7 @@ function boatCard(boat) {
         <div class="boat-card__title"><h3>${esc(boat.name)}</h3></div>
         <div class="boat-card__meta">
           <span>${icon("i-bed")} ${boat.bedrooms} Bedroom${boat.bedrooms > 1 ? "s" : ""}</span>
-          <span>${icon("i-users")} Up to ${boat.guests} guests</span>
+          <span>${icon("i-users")} ${guestText(boat)}</span>
         </div>
         <ul class="features">
           ${shown.map((f) => `<li>${icon(FEATURES[f].icon)}${FEATURES[f].label}</li>`).join("")}
@@ -408,7 +432,7 @@ function openBoatModal(id) {
       <h2 id="boatModalTitle">${esc(boat.name)}</h2>
       <div class="boat-card__meta">
         <span>${icon("i-bed")} ${boat.bedrooms} bedroom${boat.bedrooms > 1 ? "s" : ""}</span>
-        <span>${icon("i-users")} Up to ${boat.guests} guests</span>
+        <span>${icon("i-users")} ${guestText(boat)}</span>
       </div>
       <p>${esc(boat.description)}</p>
 
