@@ -69,18 +69,39 @@
       <div class="hero__bg" id="heroBg" role="img" aria-label="Kerala houseboat on the Alleppey backwaters at sunset"></div>
       <div class="hero__overlay"></div>
       <div class="container hero__content">
-        <p class="eyebrow eyebrow--light">Private Houseboat Journeys · Alappuzha</p>
-        <h1>Discover the Beauty of <em>Alappuzha</em></h1>
-        <p class="hero__sub">Experience peaceful backwaters, beautiful houseboats and lakeside stays.</p>
-        <div class="hero__actions">
-          <a href="#houseboats" class="btn btn--gold">Explore Houseboats</a>
-          <a href="#enquire" class="btn btn--ghost">Plan My Trip</a>
+        <!-- Left: headline -->
+        <div class="hero__text">
+          <p class="eyebrow eyebrow--light">Private Houseboat Journeys · Alappuzha</p>
+          <h1>Discover the Beauty of <em>Alappuzha</em></h1>
+          <p class="hero__sub">Experience peaceful backwaters, beautiful houseboats and lakeside stays.</p>
+          <div class="hero__actions">
+            <a href="#houseboats" class="btn btn--gold">Explore Houseboats</a>
+            <a href="#enquire" class="btn btn--ghost">Plan My Trip</a>
+          </div>
+          <ul class="hero__stats">
+            <li>Private Crew &amp; Chef</li>
+            <li>Curated Itineraries</li>
+            <li>Kerala Tourism Approved</li>
+          </ul>
         </div>
-        <ul class="hero__stats">
-          <li>Private Crew &amp; Chef</li>
-          <li>Curated Itineraries</li>
-          <li>Kerala Tourism Approved</li>
-        </ul>
+
+        <!-- Right: featured houseboat (hidden on small screens) -->
+        <aside class="hero__feature" aria-label="Featured houseboat">
+          <figure class="hero__card">
+            <img src="../assets/luxury/luxury-living-lounge.jpg" alt="Living lounge of the Signature Luxury Houseboat with panoramic lake windows" width="1280" height="853" />
+            <figcaption>
+              <span class="hero__card-tag">Featured · Luxury Collection</span>
+              <p class="hero__card-title">Signature Luxury Houseboat</p>
+              <p class="hero__card-meta">3 Bedrooms · Private Jacuzzi · Sunset Deck</p>
+              <button class="link-arrow" data-action="details" data-id="luxury-signature">Discover</button>
+            </figcaption>
+          </figure>
+          <img class="hero__thumb" src="../assets/luxury/luxury-bedroom.jpg" alt="Bedroom with a palm-view window" width="1600" height="1067" loading="lazy" />
+          <div class="hero__chip">
+            <svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg>
+            Private chef on board
+          </div>
+        </aside>
       </div>
       <a href="#why-alleppey" class="hero__scroll" aria-label="Scroll to next section"><span></span></a>
     </section>
