@@ -249,14 +249,26 @@
 
             <!-- Always -->
             <div class="field">
-              <label for="fDate">Date <span class="req">*</span></label>
-              <input type="date" id="fDate" name="date" required />
+              <label for="fDateFrom">From <span class="req">*</span></label>
+              <input type="date" id="fDateFrom" name="dateFrom" required />
+              <small class="error" aria-live="polite"></small>
+            </div>
+            <div class="field">
+              <label for="fDateTo">To <span class="opt">(optional)</span></label>
+              <input type="date" id="fDateTo" name="dateTo" />
               <small class="error" aria-live="polite"></small>
             </div>
             <div class="field">
               <label for="fAdults">Adults <span class="req">*</span></label>
               <input type="number" id="fAdults" name="adults" min="1" max="40" value="2" inputmode="numeric" required />
               <small class="error" aria-live="polite"></small>
+            </div>
+            <div class="field" data-group="houseboat">
+              <label for="fBeds">Bedrooms needed <span class="opt">(optional)</span></label>
+              <select id="fBeds" name="beds">
+                <option value="">Not sure</option>
+                <option>1</option><option>2</option><option>3</option><option>4+</option>
+              </select>
             </div>
             <div class="field field--full">
               <label for="fName">Your name <span class="opt">(optional)</span></label>

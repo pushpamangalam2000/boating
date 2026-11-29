@@ -13,6 +13,7 @@ The repo holds **several design versions** side by side. The root page is a choo
 | Version chooser (share this) | https://pushpamangalam2000.github.io/boating/ |
 | Version 01: Luxury Resort | https://pushpamangalam2000.github.io/boating/boat_lux/ |
 | Version 02: Luxury Light | https://pushpamangalam2000.github.io/boating/boat_lux_light/ |
+| Version 03: Blue Horizon | https://pushpamangalam2000.github.io/boating/boat_lux_v3/ |
 
 ---
 
@@ -51,7 +52,10 @@ boating/
 │   ├── backwaters/       # scenery (not boats)
 │   │   ├── backwaters-calm-canal.jpg        # Version 02 banner (Pexels)
 │   │   ├── backwaters-palms-lake.jpg        # gallery (Pexels)
-│   │   └── backwaters-calm-lake-canoe.jpg   # gallery (Pexels)
+│   │   ├── backwaters-calm-lake-canoe.jpg   # gallery, v3 closing (Pexels)
+│   │   ├── blue-horizon-sea.jpg             # Version 03 banner (Pexels)
+│   │   ├── greenery-canal-bridge.jpg        # Version 03 "Why Alleppey" (Pexels)
+│   │   └── greenery-paddy-palms.jpg         # Version 03 "Why Alleppey" (Pexels)
 │   └── experiences/      # one photo per boating experience
 │       ├── shikara-canal.jpg                # CC BY 4.0, see Photo credits
 │       ├── kayaking-lake.jpg                # Pexels
@@ -65,6 +69,9 @@ boating/
 │   └── script.js         # Config, content data and all page behaviour
 ├── boat_lux_light/       # Version 02: Luxury Light (copy of boat_lux with a light hero;
 │                         #   the overrides are at the end of its styles.css)
+├── boat_lux_v3/          # Version 03: Blue Horizon (copy of boat_lux_light: sea-horizon banner,
+│                         #   greenery in "Why Alleppey", About Us carousel, 4 experiences,
+│                         #   closing "Your Alappuzha escape starts here", brighter gallery/footer)
 ├── design.md             # Original design brief
 ├── README.md             # This file
 └── .nojekyll             # Tells GitHub Pages to serve files as they are
@@ -193,9 +200,9 @@ The form is kept deliberately short so enquiring takes seconds. Everything else 
 
 | Type | Fields |
 |------|--------|
-| Houseboat stay | Category (Luxury / Premium / Deluxe / Budget / Any) and cruise (Overnight / Day cruise). No specific boat is chosen. |
+| Houseboat stay | Category (Luxury / Premium / Deluxe / Budget / Any), cruise (Overnight / Day cruise) and bedrooms needed (optional: Not sure / 1 / 2 / 3 / 4+). No specific boat is chosen. |
 | Boating activity | Activity (one dropdown) |
-| Both | **Date\*** and **Adults\***, plus an optional name |
+| Both | **From*** date, **To** date (optional), **Adults***, plus an optional name |
 
 The guest's phone number isn't asked for, because WhatsApp already shows it. The message that opens in WhatsApp looks like this:
 
@@ -205,8 +212,9 @@ The guest's phone number isn't asked for, because WhatsApp already shows it. The
 👤 Name: Anu
 🏠 Houseboat: Luxury category
 🌙 Cruise: Overnight
-📅 Date: 20 Dec 2026
+📅 Dates: 20 Dec 2026 → 22 Dec 2026
 👥 Adults: 4
+🛏️ Bedrooms: 2
 
 Please share availability and details. Thank you!
 ```
@@ -268,6 +276,9 @@ Works in current versions of Chrome, Edge, Firefox and Safari, including mobile.
   - `backwaters/backwaters-calm-canal.jpg`: [Stijn Dijkstra](https://www.pexels.com/photo/29988973/)
   - `backwaters/backwaters-palms-lake.jpg`: [Pexels 15475604](https://www.pexels.com/photo/15475604/)
   - `backwaters/backwaters-calm-lake-canoe.jpg`: [Pexels 20214389](https://www.pexels.com/photo/20214389/)
+  - `backwaters/blue-horizon-sea.jpg`: [Pexels 8925927](https://www.pexels.com/photo/8925927/)
+  - `backwaters/greenery-canal-bridge.jpg`: [Pexels 17870090](https://www.pexels.com/photo/17870090/)
+  - `backwaters/greenery-paddy-palms.jpg`: [Pexels 12518599](https://www.pexels.com/photo/12518599/)
   - `experiences/kayaking-lake.jpg`: [Pexels 37908952](https://www.pexels.com/photo/37908952/)
   - `experiences/canoe-calm-lake.jpg`: [Pexels 20830783](https://www.pexels.com/photo/20830783/)
   - `experiences/speedboat-alappuzha.jpg`: [Pexels 36025365](https://www.pexels.com/photo/36025365/)

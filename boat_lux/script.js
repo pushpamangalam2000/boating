@@ -519,7 +519,11 @@ function initForm() {
 
   // Dates can't be in the past
   const t = new Date();
-  $("#fDate").min = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const today = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $("#fDateFrom").min = today;
+  $("#fDateTo").min = today;
+  // "To" can't be before "From"
+  $("#fDateFrom").addEventListener("change", () => { $("#fDateTo").min = $("#fDateFrom").value || today; });
 
   $$('input[name="type"]', f).forEach((r) => r.addEventListener("change", updateFormGroups));
   f.addEventListener("input", (e) => clearError(e.target));
@@ -545,7 +549,7 @@ function prefillBoat(id) {
   form().type.value = "houseboat";
   updateFormGroups();
   $("#fCategory").value = boat.category;
-  goToForm("#fDate");
+  goToForm("#fDateFrom");
 }
 
 function prefillActivity(id) {
@@ -553,7 +557,7 @@ function prefillActivity(id) {
   form().type.value = "activity";
   updateFormGroups();
   $("#fActivity").value = id;
-  goToForm("#fDate");
+  goToForm("#fDateFrom");
 }
 
 function goToForm(focusSel) {
@@ -582,7 +586,8 @@ function validate() {
   const f = form();
   const errors = [];
   if (f.type.value === "activity" && !f.activity.value) errors.push([f.activity, "Please choose an activity."]);
-  if (!f.date.value) errors.push([f.date, "Please pick a date."]);
+  if (!f.dateFrom.value) errors.push([f.dateFrom, "Please pick a start date."]);
+  else if (f.dateTo.value && f.dateTo.value < f.dateFrom.value) errors.push([f.dateTo, "End date is before the start date."]);
   if (!(Number(f.adults.value) >= 1)) errors.push([f.adults, "At least 1 adult."]);
   errors.forEach(([input, msg]) => setError(input, msg));
   if (errors.length) errors[0][0].focus();
@@ -607,8 +612,11 @@ function buildMessage() {
   } else {
     L.push(`🚣 Activity: ${findActivity(f.activity.value).name}`);
   }
-  L.push(`📅 Date: ${fmtDate(f.date.value)}`);
+  const from = fmtDate(f.dateFrom.value);
+  const to = f.dateTo.value && f.dateTo.value !== f.dateFrom.value ? fmtDate(f.dateTo.value) : "";
+  L.push(to ? `📅 Dates: ${from} → ${to}` : `📅 Date: ${from}`);
   L.push(`👥 Adults: ${adults}`);
+  if (f.type.value === "houseboat" && f.beds.value) L.push(`🛏️ Bedrooms: ${f.beds.value}`);
   L.push("", "Please share availability and details. Thank you!");
   return L.join("\n");
 }
