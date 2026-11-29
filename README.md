@@ -4,21 +4,22 @@ A responsive single-page website for a houseboat and backwater tour company in A
 
 There is no backend, build step or framework. It is plain HTML, CSS and JavaScript.
 
+The repo holds **several design versions** side by side. The root page is a chooser you can share with the client so they can preview each version and pick one.
+
+## Live links
+
+| Page | URL |
+|------|-----|
+| Version chooser (share this) | https://pushpamangalam2000.github.io/boating/ |
+| Version 01: Luxury Resort | https://pushpamangalam2000.github.io/boating/boat_lux/ |
+
 ---
 
 ## Quick start
 
-1. Open `index.html` in any modern browser by double-clicking it.
-2. Edit the details in the `CONFIG` block at the top of `script.js` (see below).
-3. Upload the files to any static host to go live.
-
-To test it on your phone over your local network, you can run a small local server instead:
-
-```bash
-# from the project folder
-python -m http.server 8000
-# then visit http://localhost:8000
-```
+1. Open the root `index.html` in a browser to see the chooser, or open `boat_lux/index.html` directly.
+2. Edit the details in the `CONFIG` block at the top of each version's `script.js` (see below).
+3. Push to `main`. GitHub Pages republishes automatically.
 
 ---
 
@@ -26,12 +27,41 @@ python -m http.server 8000
 
 ```
 boating/
-├── index.html    # Page layout, SEO tags, SVG icon sprite
-├── styles.css    # All styling; brand colours and fonts are in :root
-├── script.js     # Config, content data and all page behaviour
-├── design.md     # Original design brief
-└── README.md     # This file
+├── index.html            # Version chooser (landing page for the client)
+├── assets/               # Shared photos, used by every version
+│   └── boat1/
+│       ├── boat1-exterior-dusk.jpg
+│       ├── boat1-living-lounge.jpg
+│       ├── boat1-guests-lounge.jpg
+│       ├── boat1-dining-nook.jpg
+│       ├── boat1-daybed-lake-view.jpg
+│       ├── boat1-bedroom.jpg
+│       └── boat1-bathroom-jacuzzi.jpg
+├── boat_lux/             # Version 01: Luxury Resort
+│   ├── index.html        # Page layout, SEO tags, SVG icon sprite
+│   ├── styles.css        # All styling; brand colours and fonts are in :root
+│   └── script.js         # Config, content data and all page behaviour
+├── design.md             # Original design brief
+├── README.md             # This file
+└── .nojekyll             # Tells GitHub Pages to serve files as they are
 ```
+
+### Photo naming
+
+Photos live in `assets/<boat>/` and are named `<boat>-<what-it-shows>.jpg`: lowercase, words separated by hyphens, no spaces. For example `boat1-bedroom.jpg`. Versions reference them with a relative path such as `../assets/boat1/boat1-bedroom.jpg`.
+
+### Adding a new version
+
+1. Copy an existing version folder, e.g. `boat_lux/` → `boat_classic/`, and restyle it.
+2. Keep image paths pointing at `../assets/...` so every version shares the same photos.
+3. Add an entry to the `VERSIONS` list in the root `index.html`:
+   ```js
+   { folder: "boat_classic", name: "Classic Kerala", description: "…",
+     image: "assets/boat1/boat1-exterior-dusk.jpg", colors: ["#…", "#…"] },
+   ```
+4. Commit and push. The new card appears on the chooser.
+
+The sections below describe the **boat_lux** version.
 
 ---
 
@@ -55,7 +85,7 @@ boating/
 
 ## Configuration
 
-Everything you need to edit is at the **top of `script.js`**.
+Everything you need to edit is at the **top of `boat_lux/script.js`**.
 
 ### Business details: `CONFIG`
 
@@ -128,7 +158,7 @@ Rename these to match your fleet, and update each boat's `category` to match. Fi
 | `TESTIMONIALS` | Guest reviews (`name`, `from`, `rating` 1–5, `text`) |
 | `DEFAULT_INCLUDED` / `DEFAULT_EXCLUDED` | Default included and not-included lists in the boat popup |
 
-Static text such as the hero, the intro story and the FAQ is edited directly in `index.html`.
+Static text such as the hero, the intro story and the FAQ is edited directly in `boat_lux/index.html`.
 
 ---
 
@@ -168,7 +198,7 @@ Every **Enquire** button on the site scrolls to this form and fills in the boat 
 
 ## Styling
 
-Brand colours and fonts are CSS variables at the top of `styles.css`:
+Brand colours and fonts are CSS variables at the top of `boat_lux/styles.css`:
 
 ```css
 --lagoon-900: #0f2c30;  /* deep lagoon teal (dark sections, buttons) */
@@ -200,11 +230,10 @@ The look is meant to feel like a luxury resort: an elegant serif for headings wi
 - [ ] Update the phone, email, location, map search and social links in `CONFIG`.
 - [ ] Rename `CATEGORIES` to match your fleet.
 - [ ] Replace the boats, descriptions and "Ideal for" lines in `BOATS` with your real fleet.
-- [ ] Replace the placeholder images. Every `ph("...")` call and `CONFIG.heroImage` currently loads a random stock photo from picsum.photos. Put your photos in an `images/` folder and use paths like `"images/boat-1.jpg"`.
-- [ ] Replace the intro photos in `index.html` (the `#why-alleppey` section).
-- [ ] Review the placeholder text in `index.html`: the hero tagline, the FAQ answers and the inclusions.
+- [ ] Replace the remaining placeholder images. The hero, intro, the first boat (Royal Lagoon) and 5 gallery photos already use `assets/boat1/`; every other `ph("...")` call still loads a random stock photo. Add photos as `assets/<boat>/<boat>-<description>.jpg` and reference them as `"../assets/..."`.
+- [ ] Review the placeholder text in `boat_lux/index.html`: the hero tagline, the FAQ answers and the inclusions.
 - [ ] Replace the sample `TESTIMONIALS` with real guest reviews.
-- [ ] Set the real domain in `<link rel="canonical">` and the `og:image` meta tag.
+- [ ] If you move to a custom domain, update `<link rel="canonical">` and the `og:image` URLs.
 
 ---
 
