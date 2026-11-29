@@ -197,7 +197,7 @@ The guest's phone number isn't asked for, because WhatsApp already shows it. The
 Please share availability and details. Thank you!
 ```
 
-Every **Enquire** button scrolls to this form. A boat's button pre-selects its **category**, and an activity's button pre-selects that activity.
+A houseboat's **Enquire** button (on its card, in its details popup and in the About carousel) skips the form and opens WhatsApp straight away with that boat's name, category, bedrooms, capacity and features, plus blank "Dates" and "Adults" lines for the guest to fill in (`boatMessage()` in `script.js`). An activity's Enquire button scrolls to this form with that activity selected.
 
 ---
 

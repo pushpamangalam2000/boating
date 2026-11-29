@@ -560,14 +560,29 @@ function updateFormGroups() {
   });
 }
 
-/* Called by every "Enquire" button: boats pre-select their category only */
-function prefillBoat(id) {
+/* Boat "Enquire" buttons open WhatsApp straight away with that boat's details
+   (the guest only needs to add dates and number of guests in the chat). */
+function boatMessage(boat) {
+  const features = boat.features.map((k) => FEATURES[k]?.label).filter(Boolean);
+  const L = [
+    `🛶 *Houseboat Enquiry – ${CONFIG.shortName}*`,
+    "",
+    `🏠 Houseboat: ${boat.name}`,
+    `⭐ Category: ${boat.category}`,
+    `🛏️ Bedrooms: ${boat.bedrooms}`,
+    `👥 Capacity: ${guestText(boat)}`,
+  ];
+  if (features.length) L.push(`✨ Features: ${features.join(", ")}`);
+  L.push("", "I'd like to check availability for this houseboat.", "📅 Dates: ", "👥 Adults: ", "", "Thank you!");
+  return L.join("\n");
+}
+
+function enquireBoat(id) {
   const boat = findBoat(id);
   if (!boat) return;
-  form().type.value = "houseboat";
-  updateFormGroups();
-  $("#fCategory").value = boat.category;
-  goToForm("#fDateFrom");
+  const modal = $("#boatModal");
+  if (modal?.open) modal.close();
+  window.open(waLink(boatMessage(boat)), "_blank", "noopener");
 }
 
 function prefillActivity(id) {
@@ -654,11 +669,7 @@ function initActions() {
     if (!btn) return;
     const { action, id } = btn.dataset;
     if (action === "details") openBoatModal(id);
-    if (action === "enquire-boat") {
-      const modal = $("#boatModal");
-      if (modal.open) modal.close();
-      prefillBoat(id);
-    }
+    if (action === "enquire-boat") enquireBoat(id);
     if (action === "enquire-activity") prefillActivity(id);
   });
 }
